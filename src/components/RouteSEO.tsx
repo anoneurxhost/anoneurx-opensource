@@ -67,7 +67,7 @@ const map: Record<string, Entry> = {
   "/opensource": {
     title: "Anoneurx Open Source — Projects, Libraries & Templates",
     description: "Explore Anoneurx open source — projects, libraries, packages, templates and VS Code extensions. Free forever, community-driven.",
-    image: "/og-images/opensource/og-opensource.png",
+    image: "/og-images/opensource/og-opensource.jpg",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
