@@ -22,29 +22,6 @@ const prStatuses = [
   { status: "Merged", icon: GitMerge, color: "text-blue-400 bg-blue-500/10 border-blue-500/20", description: "PR has been merged into the main branch. Congratulations!" },
 ];
 
-const recentPRs = [
-  { id: "#1247", title: "Add real-time notification system", author: "sarahchen", status: "Merged", time: "2 days ago", labels: ["feature", "enhancement"] },
-  { id: "#1245", title: "Fix dashboard loading state", author: "alexkumar", status: "Approved", time: "3 days ago", labels: ["bug", "fix"] },
-  { id: "#1243", title: "Update API documentation for v3.2", author: "mariasantos", status: "Open", time: "4 days ago", labels: ["documentation"] },
-  { id: "#1241", title: "Improve authentication token refresh", author: "jameswilson", status: "Changes Requested", time: "5 days ago", labels: ["security"] },
-  { id: "#1239", title: "Add lazy loading for portfolio images", author: "lisapark", status: "Merged", time: "1 week ago", labels: ["performance"] },
-  { id: "#1237", title: "Implement role-based sidebar navigation", author: "yukitanaka", status: "Merged", time: "1 week ago", labels: ["feature"] },
-];
-
-const stats = [
-  { label: "Open PRs", value: "12", color: "text-green-400" },
-  { label: "In Review", value: "8", color: "text-blue-400" },
-  { label: "Merged This Week", value: "34", color: "text-blue-400" },
-  { label: "Avg Review Time", value: "18h", color: "text-amber-400" },
-];
-
-const statusColor: Record<string, string> = {
-  Open: "bg-green-500/20 text-green-300",
-  "Changes Requested": "bg-orange-500/20 text-orange-300",
-  Approved: "bg-blue-500/20 text-blue-300",
-  Merged: "bg-blue-500/20 text-blue-300",
-};
-
 const ReviewProgress = () => (
   <PageTransition>
     <div className="min-h-screen">
@@ -62,27 +39,9 @@ const ReviewProgress = () => (
             </Badge>
             <h1 className="text-white mb-4">Review Progress</h1>
             <p className="text-lg text-white/60 max-w-2xl">
-              Track the status of pull requests and understand our review pipeline.
+              How a pull request moves from opening to merge.
             </p>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="px-4 -mt-8">
-        <div className="container mx-auto max-w-5xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {stats.map((s, i) => (
-              <motion.div key={s.label} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.1, duration: 0.4 }}>
-                <Card className="bg-white/[0.03] backdrop-blur-2xl border-white/[0.08]">
-                  <CardContent className="p-4 text-center">
-                    <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
-                    <p className="text-[11px] text-white/40">{s.label}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -129,39 +88,6 @@ const ReviewProgress = () => (
                     <div>
                       <h3 className="text-white mb-1">{s.status}</h3>
                       <p className="text-sm text-white/50">{s.description}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recent PRs */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="text-white mb-8">Recent Pull Requests</h2>
-          <div className="space-y-3">
-            {recentPRs.map((pr, i) => (
-              <motion.div key={pr.id} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.06, duration: 0.4 }}>
-                <Card className="bg-white/[0.03] backdrop-blur-2xl border-white/[0.08] hover:bg-white/[0.06] transition-colors">
-                  <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs text-white/30 font-mono">{pr.id}</span>
-                        <h3 className="text-white text-sm truncate">{pr.title}</h3>
-                      </div>
-                      <div className="flex items-center gap-3 text-xs text-white/40">
-                        <span>by @{pr.author}</span>
-                        <span>{pr.time}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {pr.labels.map(l => (
-                        <Badge key={l} className="bg-white/[0.06] border-white/[0.1] text-white/50 text-[10px]">{l}</Badge>
-                      ))}
-                      <Badge className={`${statusColor[pr.status]} text-xs`}>{pr.status}</Badge>
                     </div>
                   </CardContent>
                 </Card>

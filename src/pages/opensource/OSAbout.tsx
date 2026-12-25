@@ -56,20 +56,6 @@ const OSAbout = () => {
           </div>
         </div>
 
-        {/* Stats Section */}
-        <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-10 md:p-14 mb-20 text-center">
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <div className="text-3xl md:text-5xl font-extrabold text-white mb-2">10M+</div>
-              <div className="text-white/50 text-xs font-medium uppercase tracking-wider">Downloads</div>
-            </div>
-            <div>
-              <div className="text-3xl md:text-5xl font-extrabold text-white mb-2">500+</div>
-              <div className="text-white/50 text-xs font-medium uppercase tracking-wider">Contributors</div>
-            </div>
-          </div>
-        </div>
-
         {/* Call to Action */}
         <div className="text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">Ready to start building?</h2>

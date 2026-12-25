@@ -16,7 +16,6 @@ export type Release = { id: string; project: string; version: string; date: stri
 export type Discussion = { id: string; title: string; author: string; replies: number; category: string };
 export type Event = { id: string; name: string; date: string; type: "Virtual" | "In-Person" | "Hybrid"; location: string };
 export type Sponsor = { id: string; name: string; tier: "Platinum" | "Gold" | "Silver"; since: string; avatar?: string };
-export type Contributor = { id: string; name: string; commits: number; role: string; region: string };
 export type Showcase = { id: string; name: string; author: string; description: string; project: string };
 
 export const projects: Project[] = [
@@ -80,17 +79,6 @@ import saweraAvatar from "@/assets/sponcers/sawera.jpeg";
 
 export const sponsors: Sponsor[] = [
   { id: "s1", name: "Sawera Afzal", tier: "Platinum", since: "2025", avatar: saweraAvatar },
-];
-
-export const contributors: Contributor[] = [
-  { id: "c1", name: "Priya Rao", commits: 4820, role: "Security Lead", region: "APAC" },
-  { id: "c2", name: "Sofia Kim", commits: 3910, role: "Auth Runtime", region: "EMEA" },
-  { id: "c3", name: "Maya Chen", commits: 2740, role: "Core Engineer", region: "APAC" },
-  { id: "c4", name: "Jonah Reyes", commits: 2540, role: "Systems Engineer", region: "AMER" },
-  { id: "c5", name: "Ravi Patel", commits: 2210, role: "Performance", region: "APAC" },
-  { id: "c6", name: "Aria Novak", commits: 1980, role: "Networking", region: "EMEA" },
-  { id: "c7", name: "Léo Dubois", commits: 1730, role: "Databases", region: "EMEA" },
-  { id: "c8", name: "Elena Rossi", commits: 1620, role: "DX & Tooling", region: "EMEA" },
 ];
 
 export const showcase: Showcase[] = [
